@@ -13,3 +13,9 @@ echo ""
 echo "=== Patching AGP version to 9.1.0 in generated settings ==="
 find "$HELLO_DIR/.build/plugins/outputs" -name "settings.gradle.kts" \
   -exec sed -i '' 's/version("android-gradle-plugin", "9\.2\.0")/version("android-gradle-plugin", "9.1.0")/g' {} +
+
+echo ""
+echo "=== Copying local.properties to generated outputs ==="
+SDK_DIR=$(grep '^sdk\.dir=' "$HELLO_DIR/Android/local.properties" | head -1 | cut -d= -f2)
+find "$HELLO_DIR/.build/plugins/outputs" -name "settings.gradle.kts" \
+  -execdir sh -c 'echo "sdk.dir=$0" > local.properties' "$SDK_DIR" \;

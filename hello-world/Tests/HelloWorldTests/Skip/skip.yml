@@ -1,0 +1,4 @@
+# Skip configuration for HelloWorldTests module
+
+#build:
+#  contents:

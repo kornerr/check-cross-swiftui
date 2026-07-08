@@ -1,0 +1,16 @@
+#!/bin/bash
+set -e
+
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+HELLO_DIR="$(dirname "$SCRIPT_DIR")/hello-world"
+ACTION="${1:-launch}"
+CONFIGURATION="${2:-Debug}"
+
+export SKIP_BUILD=true
+
+echo "=== Step 1: Transpiling Swift -> Kotlin ==="
+(cd "$HELLO_DIR" && swift build --product HelloWorld)
+
+echo ""
+echo "=== Step 2: Building Android APK ==="
+(cd "$HELLO_DIR" && skip gradle -p Android "${ACTION}${CONFIGURATION}")

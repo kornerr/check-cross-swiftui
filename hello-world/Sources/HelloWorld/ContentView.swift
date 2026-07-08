@@ -50,7 +50,7 @@ struct WelcomeView : View {
                 .padding()
             Image(systemName: "heart.fill")
                 .foregroundStyle(.red)
-                .scaleEffect(heartBeating ? 1.5 : 1.0)
+                .scaleEffect(heartBeating ? 5.5 : 1.0)
                 .task {
                     withAnimation(.easeInOut(duration: 1).repeatForever()) {
                         heartBeating = true

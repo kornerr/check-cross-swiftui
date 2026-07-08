@@ -8,3 +8,8 @@ export SKIP_BUILD=true
 
 echo "=== Transpiling Swift -> Kotlin ==="
 (cd "$HELLO_DIR" && swift build --product HelloWorld)
+
+echo ""
+echo "=== Patching AGP version to 9.1.0 in generated settings ==="
+find "$HELLO_DIR/.build/plugins/outputs" -name "settings.gradle.kts" \
+  -exec sed -i '' 's/version("android-gradle-plugin", "9\.2\.0")/version("android-gradle-plugin", "9.1.0")/g' {} +

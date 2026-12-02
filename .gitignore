@@ -1,0 +1,13 @@
+#Android/app/keystore.jks
+#Android/app/keystore.properties
+.android/
+.build/
+build/
+.DS_Store
+.gradle/
+.idea/
+.kotlin/
+local.properties
+.swiftpm
+#xcodebuild*.log
+xcuserdata/
